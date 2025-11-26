@@ -1,59 +1,70 @@
-# DwecDomAngular
+# Práctica Angular - Acceso y manipulación del DOM
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+## Descripción
 
-## Development server
+Este proyecto es una práctica de 2º DAW (DWEC) para aprender a manipular el DOM con Angular 20+ de forma declarativa y eficiente. Incluye:
+- Cambio de color dinámico de un div principal según el navegador.
+- Lista dinámica de elementos que se actualiza con un botón.
+- Input de texto cuyo valor aparece en tiempo real en pantalla.
+- Acceso y modificación de elementos del DOM usando `@ViewChild` y eventos nativos de Angular.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## Instrucciones para ejecutar
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Clona el repositorio:
 
-## Code scaffolding
+`git clone https://github.com/Naleper90/DWEC_ProyectoA1`
+`cd <dwec-dom-angular>`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+2. Instala las dependencias:
 
-```bash
-ng generate component component-name
-```
+`npm install`
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
-ng generate --help
-```
+3. Arranca la app en modo desarrollo:
 
-## Building
+`ng serve`
 
-To build the project run:
 
-```bash
-ng build
-```
+4. Abre [http://localhost:4200](http://localhost:4200) en tu navegador.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## Funcionamiento probado
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- **Probado en:** macOS (Chrome y Safari).
+- **Color dinámico del div principal:** El color cambia automáticamente según el navegador detectado gracias al acceso por `@ViewChild` al elemento y lógica con `navigator.userAgent`.
+![div_navegadores](./images/div_navegadores.png)
 
-```bash
-ng test
-```
+- **Lista dinámica:** Al pulsar "Añadir ítem" se agrega un nuevo elemento y la vista se actualiza.
+- **Input reactivo:** El texto escrito en el input aparece en un `<p>` en tiempo real gracias al binding Angular.
+![lista_dinamica](./images/lista_dinamica.png)
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## Explicación técnica
 
-```bash
-ng e2e
-```
+- **Acceso al DOM:**  
+Usamos `@ViewChild` en el componente para obtener una referencia directa al div principal y modificar sus estilos y contenido:
+`@ViewChild('content') contentRef!: ElementRef<HTMLDivElement>;`
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+En el ciclo de vida `ngAfterViewInit`, se aplica el color dependiendo del navegador.
+- **Eventos y binding:**  
+- Se manejan eventos `(click)` y `(input)` desde el HTML llamando a los métodos definidos en TypeScript.
+- Se usa el control de flujo `@for` de Angular 20 para la lista dinámica.
+- **Buenas prácticas:**  
+- Código atómico y comentado.
+- CSS propio en `app.component.css` para los estilos exigidos.
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Autor/a
+
+- Natalia Alejo Pérez (2º DAW)
+
+---
+
+## Observaciones
+
+Si pruebas en otros navegadores (como Edge o Firefox) puedes adaptar fácilmente la lógica de detección en el componente.
